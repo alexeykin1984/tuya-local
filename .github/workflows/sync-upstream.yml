@@ -45,5 +45,19 @@ jobs:
           fi
 
           tag="$version.$revision"
+          upstream=make-all/tuya-local
+          notes=$(mktemp)
+          printf '## Changes in this fork\n\n- Added support for Red Solution 30S.\n\n' > "$notes"
+          if release=$(gh api "repos/$upstream/releases/tags/$version"); then
+            printf '## Upstream Tuya Local %s\n\n[Original release notes](%s)\n\n' \
+              "$version" "$(jq -r '.html_url' <<< "$release")" >> "$notes"
+            jq -r '.body // ""' <<< "$release" |
+              sed -E 's/\r$//; s/([ (])#([0-9]+)/\1make-all\/tuya-local#\2/g' >> "$notes"
+            printf '\n[Upstream commits since %s](https://github.com/%s/compare/%s...%s)\n' \
+              "$version" "$upstream" "$version" "$(git rev-parse FETCH_HEAD)" >> "$notes"
+          else
+            printf '[Upstream commits included in this build](https://github.com/%s/commits/%s)\n' \
+              "$upstream" "$(git rev-parse FETCH_HEAD)" >> "$notes"
+          fi
           gh release create "$tag" --target "$(git rev-parse HEAD)" --title "Tuya Local $tag" \
-            --notes "Based on Tuya Local $version, with support for Red Solution 30S." --latest
+            --notes-file "$notes" --latest
