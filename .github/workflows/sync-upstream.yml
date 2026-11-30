@@ -1,0 +1,30 @@
+name: Sync Tuya Local upstream
+
+on:
+  schedule:
+    - cron: '23 4 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-tuya-local-upstream
+
+jobs:
+  sync:
+    if: github.repository == 'alexeykin1984/tuya-local' && github.ref == 'refs/heads/30s'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: 30s
+          fetch-depth: 0
+
+      - name: Merge upstream main into 30s
+        run: |
+          git fetch --no-tags https://github.com/make-all/tuya-local.git main
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              merge --no-edit FETCH_HEAD
+          git push origin HEAD:refs/heads/30s
