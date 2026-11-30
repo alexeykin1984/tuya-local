@@ -6,7 +6,23 @@ products:
     manufacturer: HQCAM
     model: 2MP peephole camera
 entities:
+  - entity: switch
+    translation_key: camera_record
+    dps:
+      - id: 150
+        type: boolean
+        optional: true
+        name: switch
+  - entity: switch
+    translation_key: motion_detection
+    category: config
+    dps:
+      - id: 134
+        type: boolean
+        optional: true
+        name: switch
   - entity: camera
+    deprecated: switch_camera_record, switch_motion_detection  # 2026-06-08
     dps:
       - id: 134
         type: boolean
@@ -29,7 +45,7 @@ entities:
             value: false
             hidden: true
   - entity: switch
-    name: Timestamp
+    translation_key: watermark
     category: config
     dps:
       - id: 104
@@ -66,9 +82,8 @@ entities:
           - dps_val: "2"
             value: "on"
   - entity: sensor
-    name: SD status
     class: enum
-    translation_key: status
+    translation_key: sd_status
     category: diagnostic
     dps:
       - id: 110
@@ -115,8 +130,7 @@ entities:
           - dps_val: 2003
             value: Card error
   - entity: select
-    name: Recording mode
-    icon: "mdi:file-video"
+    translation_key: recording_mode
     category: config
     dps:
       - id: 151
@@ -125,9 +139,9 @@ entities:
         optional: true
         mapping:
           - dps_val: "1"
-            value: Event
+            value: event
           - dps_val: "2"
-            value: Continuous
+            value: continuous
   - entity: event
     class: motion
     category: diagnostic
@@ -177,7 +191,7 @@ entities:
         optional: true
         name: message
   - entity: event
-    name: Notification
+    translation_key: notification
     category: diagnostic
     dps:
       - id: 212

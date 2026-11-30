@@ -6,8 +6,34 @@ products:
   - id: vd6bt2zlpmjmm02o
     manufacturer: Papifeed
     model: 7L camera 202301
+  - id: lcvb9ivikrml5f1v
+    manufacturer: Cat Elite
+    model: Sync
 entities:
+  - entity: switch
+    translation_key: motion_detection
+    category: config
+    dps:
+      - id: 134
+        type: boolean
+        name: switch
+  - entity: event
+    class: motion
+    dps:
+      - id: 115
+        type: base64
+        name: event
+        optional: true
+        mapping:
+          - dps_val: null
+            value: null
+          - value: detected
+      - id: 115
+        type: base64
+        optional: true
+        name: snapshot
   - entity: camera
+    deprecated: switch_motion_detection and event_motion  # 2026-06-08
     dps:
       - id: 134
         type: boolean
@@ -34,8 +60,7 @@ entities:
         type: boolean
         name: switch
   - entity: switch
-    name: Watermark
-    icon: "mdi:watermark"
+    translation_key: watermark
     category: config
     dps:
       - id: 104
@@ -90,7 +115,7 @@ entities:
         optional: true
         name: button
   - entity: event
-    name: Notification
+    translation_key: notification
     dps:
       - id: 212
         type: utf16b64

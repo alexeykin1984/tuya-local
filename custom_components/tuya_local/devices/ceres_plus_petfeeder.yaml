@@ -36,8 +36,7 @@ entities:
         type: boolean
         name: switch
   - entity: switch
-    name: Timestamp
-    icon: "mdi:clock-time-eight"
+    translation_key: watermark
     category: config
     dps:
       - id: 104
@@ -86,8 +85,7 @@ entities:
         name: format_state
         optional: true
   - entity: switch
-    name: Record
-    icon: "mdi:record-rec"
+    translation_key: camera_record
     category: config
     dps:
       - id: 150
@@ -95,8 +93,7 @@ entities:
         name: switch
         optional: true
   - entity: select
-    name: Recording mode
-    icon: "mdi:video"
+    translation_key: recording_mode
     category: config
     dps:
       - id: 151
@@ -105,9 +102,9 @@ entities:
         optional: true
         mapping:
           - dps_val: "1"
-            value: Event
+            value: event
           - dps_val: "2"
-            value: Continuous
+            value: continuous
   - entity: button
     class: restart
     category: config
@@ -118,12 +115,12 @@ entities:
         optional: true
   - entity: sensor
     class: battery
-    category: diagnostic
     dps:
       - id: 238
         type: string
         name: sensor
         optional: true
+        unit: "%"
         mapping:
           - dps_val: high
             value: 80

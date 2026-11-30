@@ -1,8 +1,8 @@
 name: Humidifying fan
-products:
-  - id: bf5fd02f13d3f6d92exy2t
-    manufacturer: djive
-    model: Flowmate ARC
+# products:
+#   - id: UNKNOWN
+#     manufacturer: djive
+#     model: Flowmate ARC
 entities:
   - entity: fan
     dps:
@@ -44,11 +44,11 @@ entities:
         mapping:
           - dps_val: close
             value: "off"
-          - dps_val: 1
+          - dps_val: "1"
             value: low
-          - dps_val: 2
+          - dps_val: "2"
             value: medium
-          - dps_val: 3
+          - dps_val: "3"
             value: high
           - dps_val: auto
             value: auto

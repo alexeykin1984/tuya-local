@@ -14,8 +14,7 @@ entities:
         optional: true
         name: switch
   - entity: switch
-    name: Watermark
-    icon: "mdi:watermark"
+    translation_key: watermark
     category: config
     dps:
       - id: 104
@@ -123,7 +122,6 @@ entities:
         name: backup_log
   - entity: sensor
     class: battery
-    category: diagnostic
     dps:
       - id: 238
         type: string

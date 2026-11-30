@@ -8,9 +8,8 @@ products:
     model: "1296P BT"
 entities:
   - entity: switch
-    name: Watermark
+    translation_key: watermark
     category: config
-    icon: "mdi:watermark"
     dps:
       - id: 104
         type: boolean
@@ -32,9 +31,8 @@ entities:
           - dps_val: "2"
             value: "on"
   - entity: sensor
-    name: SD status
     class: enum
-    translation_key: status
+    translation_key: sd_status
     category: diagnostic
     dps:
       - id: 110
@@ -228,8 +226,7 @@ entities:
           - dps_val: "2"
             value: "60Hz"
   - entity: event
-    name: Notification
-    icon: "mdi:message"
+    translation_key: notification
     dps:
       - id: 212
         type: string

@@ -24,8 +24,7 @@ entities:
             value: false
             hidden: true
   - entity: switch
-    name: Timestamp
-    icon: "mdi:clock-time-eight"
+    translation_key: watermark
     category: config
     dps:
       - id: 104
@@ -61,16 +60,6 @@ entities:
           - dps_val: true
             value: "on"
   - entity: switch
-    name: Nightvision
-    icon: "mdi:weather-night"
-    deprecated: select_night_vision  # 2026-05-31
-    category: config
-    dps:
-      - id: 108
-        type: boolean
-        optional: true
-        name: switch
-  - entity: switch
     icon: "mdi:motion-sensor"
     name: Motion record
     category: config
@@ -95,8 +84,7 @@ entities:
         optional: true
         name: snapshot
   - entity: switch
-    name: Motion detection
-    icon: "mdi:motion-sensor"
+    translation_key: motion_detection
     category: config
     dps:
       - id: 134
