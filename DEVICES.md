@@ -280,6 +280,7 @@
 ### Thermostats
 
 - 4-TH quad temperature/humidity smart switch
+- Acmelec AE-T7-D thermostat
 - Alpine Saunas Helsinki sauna controller
 - Arlec PCTH01HA temperature/humidity smart switch
 - Atorch AT4PTW DIN rail thermostat
@@ -881,6 +882,7 @@ the best option.
 - Mirabella Genio smartplug with USB
 - Moes 3-gang switch
 - Moes 4-gang (quad) switch
+- Moes BAT-80A automatic transfer switch for grid-inverter-battery systems
 - Moes motion sensor smart switch
 - Moes PIR wall switch
 - Moes Star Feather Scene Switches (3 and 4 gang tested)
@@ -1390,6 +1392,7 @@ port and password.
 - Brennenstuhl WFD3050P PIR motion activated CCT spotlight
 - Bresser Smart 7-in-1 weather station
 - Bresser Smart Thermo-hygrometer
+- Briidea BR-157 salt chlorinator
 - BW salt pool chlorinator
 - BWT Energy Saver pool pump controller
 - CallToU Caregiver Pager call button
