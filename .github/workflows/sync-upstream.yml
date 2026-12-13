@@ -29,23 +29,53 @@ jobs:
               merge --no-edit FETCH_HEAD
           git push origin HEAD:refs/heads/30s
 
-      - name: Publish a versioned Marketplace release
+      - name: Publish a Marketplace build for a new upstream release
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          version=$(jq -er '.version | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))' custom_components/tuya_local/manifest.json)
+          upstream_commit=$(git rev-parse FETCH_HEAD)
+          upstream_release=$(gh api repos/make-all/tuya-local/releases/latest --jq .tag_name)
+          git fetch --no-tags https://github.com/make-all/tuya-local.git "refs/tags/$upstream_release"
+          release_commit=$(git rev-parse 'FETCH_HEAD^{commit}')
+          git merge-base --is-ancestor "$release_commit" "$upstream_commit"
+
+          version=$(git show "$release_commit:custom_components/tuya_local/manifest.json" |
+            jq -er '.version | select(test("^[0-9]+\\.[0-9]+\\.[0-9]+$"))')
+          latest=$(gh release view --json tagName,body)
+          latest_tag=$(jq -er .tagName <<< "$latest")
+          latest_base=${latest_tag%.*}
+          newest_base=$(printf '%s\n' "$version" "$latest_base" | sort -V | tail -n 1)
+          if [[ "$newest_base" != "$version" ]] ||
+             jq -e --arg marker "<!-- upstream-release: $upstream_release -->" \
+               '.body | contains($marker)' <<< "$latest" >/dev/null; then
+            echo "Upstream release $upstream_release does not require a new Marketplace build"
+            exit 0
+          fi
+
+          patch=$(mktemp)
+          notes=$(mktemp)
+          git diff --binary "$upstream_commit" HEAD -- custom_components/tuya_local hacs.json > "$patch"
+          git switch --detach "$release_commit"
+          if [[ -s "$patch" ]]; then
+            git apply --3way --index "$patch"
+          fi
+          git -c user.name='github-actions[bot]' \
+              -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit --allow-empty -m "Build Tuya Local $upstream_release for Red Solution 30S"
+
           previous=$(git tag --list "$version.*" --sort=-version:refname | sed -n '1p')
           revision=1
           if [[ -n "$previous" ]]; then
-            if git diff --quiet "$previous" HEAD -- custom_components/tuya_local hacs.json; then
-              echo "Marketplace content is already available in $previous"
-              exit 0
-            fi
             revision=$((${previous##*.} + 1))
           fi
-
           tag="$version.$revision"
-          notes=$(mktemp)
-          bash .github/scripts/upstream-release-notes.sh "$(git rev-parse FETCH_HEAD)" > "$notes"
-          gh release create "$tag" --target "$(git rev-parse HEAD)" --title "Tuya Local $tag" \
-            --notes-file "$notes" --latest
+          if [[ -n "$previous" ]] && ! gh release view "$previous" >/dev/null 2>&1 &&
+             git diff --quiet "$previous" HEAD; then
+            tag="$previous"
+          else
+            git push origin "HEAD:refs/tags/$tag"
+          fi
+
+          printf '<!-- upstream-release: %s -->\n\n' "$upstream_release" > "$notes"
+          bash .github/scripts/upstream-release-notes.sh "$release_commit" "$upstream_release" >> "$notes"
+          gh release create "$tag" --verify-tag --title "Tuya Local $tag" --notes-file "$notes" --latest

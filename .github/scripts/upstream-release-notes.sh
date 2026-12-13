@@ -3,7 +3,7 @@ set -euo pipefail
 
 upstream=make-all/tuya-local
 upstream_commit=$1
-release=$(gh api "repos/$upstream/releases/latest")
+release=$(gh api "repos/$upstream/releases/tags/$2")
 base=$(jq -er '.tag_name' <<< "$release")
 git fetch --quiet --no-tags "https://github.com/$upstream.git" "refs/tags/$base"
 base_commit=$(git rev-parse 'FETCH_HEAD^{commit}')
